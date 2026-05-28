@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoSpace - Painel Operacional</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace" aria-labelledby="titulo-principal">
+      <div class="header-row">
+        <div>
+          <p class="eyebrow">CryptoSpace</p>
+          <h1 id="titulo-principal">Painel operacional</h1>
+        </div>
+        <span class="status-pill" id="statusCarteira">Carteira pronta</span>
+      </div>
+
+      <section class="operation-panel" aria-label="Operações de compra">
+        <label class="input-group" for="valorTransacao">
+          <span>Valor da transação em Reais</span>
+          <input id="valorTransacao" type="number" min="1" step="0.01" value="1000">
+        </label>
+
+        <div class="button-row">
+          <button id="btnBlockchain" type="button">Comprar via Blockchain</button>
+          <button id="btnInterna" type="button">Comprar via Transferência Interna</button>
+          <button id="btnDesfazer" type="button" class="secondary">Desfazer última</button>
+        </div>
+      </section>
+
+      <section class="wallet-panel" aria-label="Carteiras de investimento">
+        <div>
+          <h2>Carteira padrão</h2>
+          <p id="carteiraPadrao"></p>
+        </div>
+        <div>
+          <h2>Carteira do investidor</h2>
+          <p id="carteiraInvestidor"></p>
+        </div>
+      </section>
+
+      <section class="console-panel" aria-label="Log do sistema">
+        <div class="console-header">
+          <h2>Console de eventos</h2>
+          <button id="btnLimpar" type="button" class="ghost">Limpar</button>
+        </div>
+        <div id="log" class="console-log" role="log" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="src/utils/formatarMoeda.js"></script>
+  <script src="src/models/CarteiraInvestimento.js"></script>
+  <script src="src/strategies/TaxaBlockchainStrategy.js"></script>
+  <script src="src/strategies/TaxaTransferenciaInternaStrategy.js"></script>
+  <script src="src/decorators/ExtratoBase.js"></script>
+  <script src="src/decorators/ExtratoDecorator.js"></script>
+  <script src="src/decorators/ExtratoComCriptografia.js"></script>
+  <script src="src/decorators/ExtratoComNotificacao.js"></script>
+  <script src="src/commands/OrdemCompraCommand.js"></script>
+  <script src="src/facades/CryptoSpaceFacade.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
